@@ -23,6 +23,13 @@ extends Control
 # Zoomorph toggle  # NEW
 @onready var zoomorph_toggle: CheckButton = %ZoomorphToggle
 
+@export_group("Race-specific tabs")
+@export var mutations_tab: Control   ## Shown only for Geletons
+@export var tattoos_tab: Control     ## Shown only for Jinns
+@export var traits_tab: Control      ## Shown only for zoomorphs
+
+@onready var tab_container: TabContainer = $TabContainer
+
 var current_race_id: String = ""  # NEW
 
 func _ready() -> void:
@@ -100,12 +107,13 @@ func _on_race_button_pressed(button: Button) -> void:
 
 func display_race_details(race_id: String) -> void:
 	current_race_id = race_id  # NEW
+	_update_special_tabs(race_id)
 	# 1. Fetch the REAL plural name from your tab-delimited file
-	var plural_title = _get_plural_from_txt(race_id)
+	var plural_title = DataManager.get_plural(race_id)
 	race_title.text = plural_title
 	
 	# 2. Construct the path to your txt file
-	var file_path = "res://GameData/RaceResources/txts/" + race_id + ".txt"
+	var file_path = DataManager.get_description_path(race_id)
 	
 	# 2.1. For the stats
 	stats_panel.display_race_stats(race_id)
@@ -136,40 +144,18 @@ func display_race_details(race_id: String) -> void:
 	else:
 		description_label.display_missing_race_message(race_id)
 
+func _update_special_tabs(race_id: String) -> void:
+	_set_tab_shown(mutations_tab, race_id == "geleton")
+	_set_tab_shown(tattoos_tab, race_id == "jinn")
+	_set_tab_shown(traits_tab, _is_zoomorph(race_id))
+	# If the tab you were on just got hidden, go back to the first one
+	if tab_container.is_tab_hidden(tab_container.current_tab):
+		tab_container.current_tab = 0
 
-# Tab-Delimited Reader (\t)
-func _get_plural_from_txt(target_id: String) -> String:
-	var txt_path = "res://GameData/RaceResources/racestxt.txt"
-	
-	if not FileAccess.file_exists(txt_path):
-		return target_id.capitalize()
-		
-	var file = FileAccess.open(txt_path, FileAccess.READ)
-	
-	# Pass "\t" to get_csv_line to split cells by Tabs instead of Commas
-	var raw_headers = file.get_csv_line("\t")
-	var headers: Array = []
-	for header in raw_headers:
-		headers.append(header.strip_edges().to_lower())
-	
-	var id_col = headers.find("race_id")
-	var plural_col = headers.find("plural")
-	
-	if id_col == -1 or plural_col == -1:
-		file.close()
-		return target_id.capitalize()
-		
-	# Loop through rows to find our matching race ID
-	while not file.eof_reached():
-		var row = file.get_csv_line("\t")
-		
-		if row.size() > id_col and row[id_col].strip_edges() == target_id:
-			var found_plural = row[plural_col].strip_edges().replace('"', '')
-			file.close()
-			
-			if not found_plural.is_empty():
-				return found_plural
-			break
-			
-	file.close()
-	return target_id.capitalize()
+
+func _set_tab_shown(tab: Control, shown: bool) -> void:
+	if tab == null:
+		return
+	var idx := tab_container.get_tab_idx_from_control(tab)
+	if idx != -1:
+		tab_container.set_tab_hidden(idx, not shown)

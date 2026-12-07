@@ -146,7 +146,7 @@
     ]
   },
   "mana_tattoos": {
-    "description": "Each Jinn receives a tattoo during childhood, and continues to enrich it throughout their life. These tattoos channel mana in a special way that offers up to [b]14[/b] abilities. Start at {initial_tattoo_count}",
+    "description": "Each Jinn receives a tattoo during childhood, and continues to enrich it throughout their life. These tattoos channel mana in a special way that offers up to [b]14[/b] abilities. Start at {initial_tattoo_count}.",
     "effects": [
       {"modifier": "initial_tattoo_count", "value": 2},
       {"flag": "mana_bender"}

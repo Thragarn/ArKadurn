@@ -72,7 +72,7 @@
     ]
   },
   "overpriced": {
-    "description": "Can't wear non-giant armor. Custom armor prices are tripled.[b]Tripled food need.[/b]",
+    "description": "Can't wear non-giant armor. Custom armor prices are tripled. [b]Tripled food need.[/b]",
     "effects": [
       {"flag": "hugh_mungus"}
     ]

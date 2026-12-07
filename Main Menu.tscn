@@ -220,4 +220,5 @@ scale = Vector2(0.05220546, 0.05220546)
 theme_override_styles/normal = SubResource("StyleBoxTexture_8qvsc")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_vchbk")
 theme_override_styles/hover = SubResource("StyleBoxTexture_vchbk")
+target_scene = "uid://b64ud1m61y2lg"
 pressed_scale = Vector2(0.048, 0.048)

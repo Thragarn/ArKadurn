@@ -15,6 +15,7 @@
 [ext_resource type="FontFile" uid="uid://cuihenec4ebxd" path="res://Fonts/Runavess Demo.otf" id="9_qeios"]
 [ext_resource type="Script" uid="uid://toydnxjtjmlo" path="res://race_template_button.gd" id="10_comop"]
 [ext_resource type="Script" uid="uid://cqxjycp5vqskw" path="res://race_image.gd" id="10_l0g61"]
+[ext_resource type="Script" uid="uid://vef554ejvpgh" path="res://zoomorph_toggle.gd" id="13_8dytj"]
 [ext_resource type="Texture2D" uid="uid://ksxw4iwgegg3" path="res://Assets/button textures/male_glow.png" id="14_gsb4p"]
 [ext_resource type="ButtonGroup" uid="uid://bfujvukr7ldeb" path="res://Templates/genderbuttons.tres" id="14_l0g61"]
 [ext_resource type="Texture2D" uid="uid://db3tfibhpdcch" path="res://Assets/button textures/female_glow.png" id="15_l0g61"]
@@ -53,6 +54,10 @@
 [ext_resource type="PackedScene" uid="uid://6ujl08jt07j8" path="res://Templates/ability_display.tscn" id="51_8wgmm"]
 [ext_resource type="Script" uid="uid://dypx4xa1atpf0" path="res://asset_list.gd" id="52_f55j7"]
 [ext_resource type="Texture2D" uid="uid://dobxhr6i2oo0q" path="res://Assets/race menu images/l5.png" id="52_fb3g6"]
+[ext_resource type="PackedScene" uid="uid://be6q2rhuedlj4" path="res://mutation_display.tscn" id="55_6d3uh"]
+[ext_resource type="Texture2D" uid="uid://bn4ronleq8y55" path="res://Assets/race menu images/MUTATIONMENU.png" id="55_aliel"]
+[ext_resource type="Texture2D" uid="uid://gs81qs0d05fg" path="res://Assets/race menu images/l4.png" id="55_dvhh7"]
+[ext_resource type="FontFile" uid="uid://fei1e18isf22" path="res://Fonts/Milkyway DEMO.ttf" id="58_1ynod"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k3xle"]
 texture = ExtResource("1_b8ifu")
@@ -75,6 +80,34 @@ bg_color = Color(0, 0, 0, 0.55200005)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1tibr"]
 bg_color = Color(0, 0, 0, 0.314)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qkt4k"]
+bg_color = Color(0.5615738, 0.4686197, 0.16070235, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8551497, 0.7368142, 0.20786, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 5
+
+[sub_resource type="Theme" id="Theme_8dytj"]
+TooltipLabel/colors/font_color = Color(0.9612289, 0.961229, 0.9612289, 1)
+TooltipLabel/colors/font_outline_color = Color(0, 0, 0, 1)
+TooltipLabel/colors/font_shadow_color = Color(0, 0, 0, 0)
+TooltipLabel/constants/line_spacing = -3
+TooltipLabel/font_sizes/font_size = 17
+TooltipLabel/fonts/font = ExtResource("29_r2wew")
+TooltipPanel/colors/title_color = Color(0, 0, 0, 1)
+TooltipPanel/colors/title_outline_modulate = Color(0, 0, 0, 1)
+TooltipPanel/constants/title_height = 0
+TooltipPanel/constants/title_outline_size = 0
+TooltipPanel/font_sizes/title_font_size = 16
+TooltipPanel/fonts/title_font = null
+TooltipPanel/styles/panel = SubResource("StyleBoxFlat_qkt4k")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fc7ir"]
 bg_color = Color(0.18631536, 0.16409835, 0.11207495, 0.48000002)
@@ -117,7 +150,7 @@ bg_color = Color(0.42304435, 0.3965867, 0.034280743, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r2wew"]
 bg_color = Color(0.017020663, 0.017020686, 0.017020678, 0.41400003)
 
-[node name="Control" type="Control" unique_id=1210271518]
+[node name="Control" type="Control" unique_id=1210271518 node_paths=PackedStringArray("mutations_tab", "tattoos_tab", "traits_tab")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -125,9 +158,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_f5sdv")
+mutations_tab = NodePath("TabContainer/Mutations")
+tattoos_tab = NodePath("TabContainer/Tattoos")
+traits_tab = NodePath("TabContainer/Zoomorphic Traits")
 metadata/_edit_lock_ = true
 metadata/_edit_horizontal_guides_ = [408.0, 445.0, 699.0]
-metadata/_edit_vertical_guides_ = [310.0, 877.0, 592.0]
+metadata/_edit_vertical_guides_ = [310.0, 877.0]
 
 [node name="bg" type="Panel" parent="." unique_id=887690729]
 layout_mode = 1
@@ -191,15 +227,8 @@ offset_left = 300.0
 offset_top = 20.0
 offset_right = 385.0
 offset_bottom = 50.0
-target_scene = "res://Main Menu.tscn"
+target_scene = "uid://6t2smoq2wxxc"
 metadata/_edit_lock_ = true
-
-[node name="Skilltemplate" parent="." unique_id=1175408231 instance=ExtResource("6_4ho5g")]
-layout_mode = 0
-offset_left = -201.0
-offset_top = 251.0
-offset_right = -73.0
-offset_bottom = 285.0
 
 [node name="selection" type="CanvasGroup" parent="." unique_id=1048020640]
 metadata/_edit_lock_ = true
@@ -275,12 +304,14 @@ offset_top = 369.0
 offset_right = 204.0
 offset_bottom = 398.0
 tooltip_text = "Zoomorphic races are special, rare lineages. They are complex and unbalanced, and mostly dedicated to experimented players and/or degenerates. The DM may refuse them in a campaign."
-theme = ExtResource("33_w31ru")
+theme = SubResource("Theme_8dytj")
 theme_override_colors/font_color = Color(0.88, 0.88, 0.88, 0.7372549)
 theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
 theme_override_fonts/font = ExtResource("18_tldqt")
 text = "Show zoomorphs"
 icon_alignment = 2
+script = ExtResource("13_8dytj")
+tooltip_max_width = 290.0
 
 [node name="race image" type="CanvasGroup" parent="." unique_id=1706841155]
 script = ExtResource("10_l0g61")
@@ -439,9 +470,7 @@ theme_override_colors/font_selected_color = Color(0.96474224, 0.96474224, 0.9647
 theme_override_fonts/font = ExtResource("18_tldqt")
 theme_override_font_sizes/font_size = 22
 theme_override_styles/panel = SubResource("StyleBoxFlat_r2wew")
-current_tab = 1
-tab_2/hidden = true
-tab_3/hidden = true
+current_tab = 3
 metadata/_edit_lock_ = true
 
 [node name="Stats & Skills" type="TabBar" parent="TabContainer" unique_id=1048845481]
@@ -807,6 +836,12 @@ scale = Vector2(0.04, 0.04)
 texture = ExtResource("46_lbgyc")
 metadata/_edit_lock_ = true
 
+[node name="Skilltemplate" parent="TabContainer/Stats & Skills/TitleSkills" unique_id=1175408231 instance=ExtResource("6_4ho5g")]
+offset_left = -798.0
+offset_top = -254.0
+offset_right = -659.0
+offset_bottom = -220.0
+
 [node name="skillcontainer" type="ScrollContainer" parent="TabContainer/Stats & Skills" unique_id=1358556739]
 layout_mode = 0
 offset_left = 186.0
@@ -853,6 +888,7 @@ theme_override_font_sizes/font_size = 19
 text = "No remarkable skill proficiencies..."
 
 [node name="Assets & Handicaps" type="TabBar" parent="TabContainer" unique_id=513248547]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 metadata/_tab_name = "Assets & Handicaps"
@@ -861,9 +897,9 @@ metadata/_tab_name = "Assets & Handicaps"
 position = Vector2(12, 0)
 
 [node name="iconasset" type="TextureRect" parent="TabContainer/Assets & Handicaps/Assethead" unique_id=434829281]
-offset_left = 53.0
+offset_left = 52.0
 offset_top = 4.0
-offset_right = 1208.0
+offset_right = 1207.0
 offset_bottom = 1278.0
 scale = Vector2(0.045, 0.045)
 texture = ExtResource("49_or72n")
@@ -923,79 +959,15 @@ text = "Handicaps"
 
 [node name="AbilityDisplay" parent="TabContainer/Assets & Handicaps" unique_id=49801848 instance=ExtResource("51_8wgmm")]
 layout_mode = 0
-offset_left = -680.0
-offset_top = 112.0
-offset_right = -430.0
-offset_bottom = 173.0
-
-[node name="messages" type="CanvasGroup" parent="TabContainer/Assets & Handicaps" unique_id=200662961]
-
-[node name="MessageContainer1" type="CenterContainer" parent="TabContainer/Assets & Handicaps/messages" unique_id=865179047 node_paths=PackedStringArray("target")]
-offset_left = -699.0
-offset_top = 17.0
-offset_right = -448.0
-offset_bottom = 41.0
-mouse_filter = 2
-script = ExtResource("47_sqtmk")
-target = NodePath("../../assetbox/scrollass")
-
-[node name="NoassetMessage" type="Label" parent="TabContainer/Assets & Handicaps/messages/MessageContainer1" unique_id=979823744]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.93, 0.93, 0.93, 0.61960787)
-theme_override_colors/font_outline_color = Color(0.7987912, 0.7987912, 0.79879117, 0.7607843)
-theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("33_jfiu4")
-theme_override_font_sizes/font_size = 19
-text = "No special assets..."
-
-[node name="MessageContainer2" type="CenterContainer" parent="TabContainer/Assets & Handicaps/messages" unique_id=2028973161 node_paths=PackedStringArray("target")]
-offset_left = -701.0
-offset_top = 53.0
-offset_right = -450.0
-offset_bottom = 77.0
-mouse_filter = 2
-script = ExtResource("47_sqtmk")
-target = NodePath("../../assetbox/scrollhandi")
-
-[node name="NohandicapMessage" type="Label" parent="TabContainer/Assets & Handicaps/messages/MessageContainer2" unique_id=605522028]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.93, 0.93, 0.93, 0.61960787)
-theme_override_colors/font_outline_color = Color(0.7987912, 0.7987912, 0.79879117, 0.7607843)
-theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("33_jfiu4")
-theme_override_font_sizes/font_size = 19
-text = "No significant handicaps..."
+offset_left = -568.0
+offset_top = 52.0
+offset_right = -318.0
+offset_bottom = 114.0
 
 [node name="assetbox" type="CanvasGroup" parent="TabContainer/Assets & Handicaps" unique_id=488655080]
 
-[node name="scrollass" type="ScrollContainer" parent="TabContainer/Assets & Handicaps/assetbox" unique_id=341925534]
-offset_left = 12.0
-offset_top = 69.0
-offset_right = 272.0
-offset_bottom = 249.0
-
-[node name="AssetList" type="VBoxContainer" parent="TabContainer/Assets & Handicaps/assetbox/scrollass" unique_id=1672801339]
-unique_name_in_owner = true
-layout_mode = 2
-script = ExtResource("52_f55j7")
-ability_template = ExtResource("51_8wgmm")
-
-[node name="scrollhandi" type="ScrollContainer" parent="TabContainer/Assets & Handicaps/assetbox" unique_id=914128294]
-offset_left = 296.0
-offset_top = 69.0
-offset_right = 556.0
-offset_bottom = 249.0
-
-[node name="HandicapList" type="VBoxContainer" parent="TabContainer/Assets & Handicaps/assetbox/scrollhandi" unique_id=1867018618]
-unique_name_in_owner = true
-layout_mode = 2
-script = ExtResource("52_f55j7")
-source = 1
-ability_template = ExtResource("51_8wgmm")
-
-[node name="TextureRect" type="TextureRect" parent="TabContainer/Assets & Handicaps" unique_id=1507356467]
+[node name="separator" type="TextureRect" parent="TabContainer/Assets & Handicaps/assetbox" unique_id=1507356467]
 modulate = Color(0.95, 0.8455, 0.63649994, 1)
-layout_mode = 0
 offset_left = 286.0
 offset_top = 60.0
 offset_right = 2808.0
@@ -1004,12 +976,128 @@ rotation = 1.5707964
 scale = Vector2(0.07, 0.04)
 texture = ExtResource("52_fb3g6")
 
+[node name="scrollass" type="ScrollContainer" parent="TabContainer/Assets & Handicaps/assetbox" unique_id=341925534]
+offset_left = 12.0
+offset_top = 69.0
+offset_right = 272.0
+offset_bottom = 249.0
+
+[node name="AssetList" type="VBoxContainer" parent="TabContainer/Assets & Handicaps/assetbox/scrollass" unique_id=1672801339 node_paths=PackedStringArray("no_entries_message")]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("52_f55j7")
+ability_template = ExtResource("51_8wgmm")
+no_entries_message = NodePath("../../MessageContainer1")
+bold_font = ExtResource("18_frv2e")
+bold_font_size = 13
+bold_color = Color(0.32399997, 0.81, 0.32399997, 1)
+
+[node name="MessageContainer1" type="CenterContainer" parent="TabContainer/Assets & Handicaps/assetbox" unique_id=865179047 node_paths=PackedStringArray("target")]
+offset_left = -568.0
+offset_top = -133.0
+offset_right = -432.0
+offset_bottom = -109.0
+mouse_filter = 2
+script = ExtResource("47_sqtmk")
+target = NodePath("../scrollass")
+
+[node name="NoassetMessage" type="Label" parent="TabContainer/Assets & Handicaps/assetbox/MessageContainer1" unique_id=979823744]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.93, 0.93, 0.61960787)
+theme_override_colors/font_outline_color = Color(0.7987912, 0.7987912, 0.79879117, 0.7607843)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("33_jfiu4")
+theme_override_font_sizes/font_size = 19
+text = "No special assets..."
+
+[node name="scrollhandi" type="ScrollContainer" parent="TabContainer/Assets & Handicaps/assetbox" unique_id=914128294]
+offset_left = 296.0
+offset_top = 69.0
+offset_right = 556.0
+offset_bottom = 249.0
+
+[node name="HandicapList" type="VBoxContainer" parent="TabContainer/Assets & Handicaps/assetbox/scrollhandi" unique_id=1867018618 node_paths=PackedStringArray("no_entries_message")]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("52_f55j7")
+source = 1
+ability_template = ExtResource("51_8wgmm")
+no_entries_message = NodePath("../../MessageContainer2/NohandicapMessage")
+bold_font = ExtResource("18_frv2e")
+bold_font_size = 13
+bold_color = Color(0.94, 0.235, 0.24674982, 1)
+
+[node name="MessageContainer2" type="CenterContainer" parent="TabContainer/Assets & Handicaps/assetbox" unique_id=2028973161 node_paths=PackedStringArray("target")]
+offset_left = -572.0
+offset_top = 9.0
+offset_right = -382.0
+offset_bottom = 33.0
+mouse_filter = 2
+script = ExtResource("47_sqtmk")
+target = NodePath("../scrollhandi")
+
+[node name="NohandicapMessage" type="Label" parent="TabContainer/Assets & Handicaps/assetbox/MessageContainer2" unique_id=605522028]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.93, 0.93, 0.61960787)
+theme_override_colors/font_outline_color = Color(0.7987912, 0.7987912, 0.79879117, 0.7607843)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("33_jfiu4")
+theme_override_font_sizes/font_size = 19
+text = "No significant handicaps..."
+
 [node name="Tattoos" type="TabBar" parent="TabContainer" unique_id=194028408]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
 [node name="Mutations" type="TabBar" parent="TabContainer" unique_id=1777685204]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 3
+
+[node name="Header" type="Label" parent="TabContainer/Mutations" unique_id=519534111]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 17.0
+offset_right = 143.0
+offset_bottom = 45.0
+theme_override_colors/font_color = Color(0.47533333, 0.92, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.69, 0.12650004, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_fonts/font = ExtResource("58_1ynod")
+theme_override_font_sizes/font_size = 28
+text = "Mutations"
+
+[node name="L4" type="Sprite2D" parent="TabContainer/Mutations" unique_id=1762844999]
+modulate = Color(0.67554665, 0.77, 0.061599985, 1)
+position = Vector2(83, 51)
+scale = Vector2(0.067, 0.072)
+texture = ExtResource("55_dvhh7")
+
+[node name="Mutationmenu" type="Sprite2D" parent="TabContainer/Mutations" unique_id=292577695]
+modulate = Color(0.81, 0.718335, 0.024299977, 1)
+position = Vector2(171, 129.99976)
+rotation = 1.5707964
+scale = Vector2(0.12, 0.09)
+texture = ExtResource("55_aliel")
+
+[node name="MutationDisplay" parent="TabContainer/Mutations" unique_id=1046142555 instance=ExtResource("55_6d3uh")]
+layout_mode = 0
+offset_left = -623.0
+offset_top = -205.0
+offset_right = -323.0
+offset_bottom = -143.0
+
+[node name="MutationScroll" type="ScrollContainer" parent="TabContainer/Mutations" unique_id=1708544625]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 12.0
+offset_right = 552.0
+offset_bottom = 242.0
+
+[node name="MutationList" type="VBoxContainer" parent="TabContainer/Mutations/MutationScroll" unique_id=1190475312]
+layout_mode = 2
+
+[node name="Zoomorphic Traits" type="TabBar" parent="TabContainer" unique_id=1174758941]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4

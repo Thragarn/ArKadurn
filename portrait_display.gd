@@ -5,8 +5,6 @@ class_name PortraitDisplay
 @export var fade_out_time: float = 0.2
 @export var fade_in_time: float = 0.25
 
-const IMGS_DIR: String = "res://GameData/RaceResources/imgs/"
-
 # Prevents a new fade from interrupting one that's already mid-flight
 var _is_transitioning: bool = false
 
@@ -26,12 +24,12 @@ func change_character_portrait(race: String, subrace: String, gender: String) ->
 		var sanitized_sub = clean_sub.replace("-", "_").replace(" ", "_")
 		file_name = clean_race + "_" + sanitized_sub + "_" + clean_gender + ".png"
 
-	_load_and_display(IMGS_DIR + file_name)
+	_load_and_display(DataManager.PORTRAITS_DIR + file_name)
 
 
 ## Debug entry point: takes an already-built key like "human_caeorn_m"
 func display_from_key(key: String) -> void:
-	_load_and_display(IMGS_DIR + key.strip_edges().to_lower() + ".png")
+	_load_and_display(DataManager.PORTRAITS_DIR + key.strip_edges().to_lower() + ".png")
 
 
 func _load_and_display(full_path: String) -> void:

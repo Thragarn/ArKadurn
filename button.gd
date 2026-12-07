@@ -9,6 +9,9 @@ var tween: Tween
 var base_scale: Vector2
 
 func _ready():
+	# start loading the next scene in the background right away
+	ResourceLoader.load_threaded_request(target_scene)
+
 	# store the real base scale (ex: 1, 0.8)
 	base_scale = scale
 
@@ -30,4 +33,5 @@ func _ready():
 	mouse_exited.connect(func(): scale = base_scale)
 
 func _on_pressed():
-	get_tree().change_scene_to_file(target_scene)
+	var packed := ResourceLoader.load_threaded_get(target_scene) as PackedScene  # waits only if not done yet
+	get_tree().change_scene_to_packed(packed)

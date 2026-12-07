@@ -94,6 +94,7 @@ offset_top = 634.9999
 offset_right = 1193.0001
 offset_bottom = 670.9999
 theme_override_styles/normal = SubResource("StyleBoxTexture_t8d01")
+target_scene = "uid://6t2smoq2wxxc"
 
 [node name="faderect" type="ColorRect" parent="." unique_id=1032665343]
 z_index = 100

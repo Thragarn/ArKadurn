@@ -10,17 +10,16 @@ offset_left = 10.0
 offset_top = 64.0
 offset_right = 260.0
 offset_bottom = 124.0
-theme_override_constants/separation = -4
+theme_override_constants/separation = -3
 script = ExtResource("1_6cjeb")
 
 [node name="Abilityhead" type="Label" parent="." unique_id=1707431178]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_shadow_color = Color(0.18794766, 0.4604417, 0.66594404, 0.7411765)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_constants/shadow_offset_x = -2
 theme_override_constants/shadow_offset_y = 0
-theme_override_constants/outline_size = 0
-theme_override_constants/shadow_outline_size = 1
 theme_override_fonts/font = ExtResource("1_auiij")
 theme_override_font_sizes/font_size = 18
 text = "Forest Folk"
@@ -29,11 +28,12 @@ text = "Forest Folk"
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=877593201]
+[node name="spacing rect" type="TextureRect" parent="HBoxContainer" unique_id=877593201]
 custom_minimum_size = Vector2(4, 0)
 layout_mode = 2
 
 [node name="abilitytext" type="RichTextLabel" parent="HBoxContainer" unique_id=400357530]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/normal_font = ExtResource("2_6cjeb")

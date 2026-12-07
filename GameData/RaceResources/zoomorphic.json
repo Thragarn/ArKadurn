@@ -7,7 +7,7 @@
     "max_stacks": 1,
     "description": "Height Value hardset at [b]racial minimum{height_set_min_offset}[/b], in addition to disadvantage on athletics checks. Versatile weapons are now two-handed, and great ones can't be used.",
     "effects": [
-      {"modifier": "athl_advantage", "value": 1},
+      {"modifier": "athl_advantage", "value": -1},
       {"modifier": "height_set_min_offset", "value": -0.5},
       {"flag": "smol"},
       {"flag": "min_racial_size"}

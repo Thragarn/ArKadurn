@@ -1,8 +1,5 @@
 extends OptionButton
 
-# Path to your master race data file
-const TXT_PATH: String = "res://GameData/RaceResources/racestxt.txt"
-
 # Default subrace mappings (matching the precise spelling in your TXT file)
 const DEFAULT_SUBRACES: Dictionary = {
 	"human": "caeorn",
@@ -54,7 +51,7 @@ func _on_race_button_pressed(button: Button) -> void:
 func _update_subrace_dropdown(race_id: String) -> void:
 	clear()
 	
-	var subraces: Array[String] = _get_subraces_from_txt(race_id)
+	var subraces: Array[String] = DataManager.get_subraces(race_id)
 	var popup: PopupMenu = get_popup()
 	
 	# Case A: No subraces exist (Keeps your direct Inspector Theme adjustments intact)
@@ -99,42 +96,3 @@ func _gui_input(event: InputEvent) -> void:
 	if _is_locked_button and event is InputEventMouseButton:
 		# Swallowing the input event prevents the dropdown menu from appearing entirely
 		accept_event()
-
-
-# Tab-Delimited Parser for Subraces
-func _get_subraces_from_txt(target_id: String) -> Array[String]:
-	var found_subraces: Array[String] = []
-	
-	if not FileAccess.file_exists(TXT_PATH):
-		return found_subraces
-		
-	var file = FileAccess.open(TXT_PATH, FileAccess.READ)
-	
-	var raw_headers = file.get_csv_line("\t")
-	var headers: Array[String] = []
-	for header in raw_headers:
-		headers.append(header.strip_edges().to_lower())
-		
-	var id_col = headers.find("race_id")
-	var subrace_col = headers.find("subraces")
-	
-	if id_col == -1 or subrace_col == -1:
-		file.close()
-		return found_subraces
-		
-	while not file.eof_reached():
-		var row = file.get_csv_line("\t")
-		
-		if row.size() > id_col and row[id_col].strip_edges() == target_id:
-			if row.size() > subrace_col:
-				var raw_string = row[subrace_col].strip_edges().replace('"', '')
-				
-				if not raw_string.is_empty():
-					for subrace in raw_string.split(","):
-						var clean_subrace = subrace.strip_edges()
-						if not clean_subrace.is_empty():
-							found_subraces.append(clean_subrace)
-			break
-			
-	file.close()
-	return found_subraces

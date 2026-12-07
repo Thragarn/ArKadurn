@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://be6q2rhuedlj4"]
+
+[ext_resource type="FontFile" uid="uid://fei1e18isf22" path="res://Fonts/Milkyway DEMO.ttf" id="1_ftm2w"]
+[ext_resource type="FontFile" uid="uid://cdcur7rg5m1pf" path="res://Fonts/PowerofDragon-Regular.ttf" id="2_kj0gl"]
+[ext_resource type="FontFile" uid="uid://ctqrhqm177b72" path="res://Fonts/BerkshireSwash-Regular.ttf" id="3_jexlt"]
+[ext_resource type="FontFile" uid="uid://biv46q8t2cbwo" path="res://Fonts/kynetic-demo.black.ttf" id="4_r6wln"]
+
+[sub_resource type="FontVariation" id="FontVariation_aliel"]
+base_font = ExtResource("3_jexlt")
+spacing_top = -4
+spacing_bottom = 1
+
+[node name="MutationDisplay" type="VBoxContainer" unique_id=1046142555]
+custom_minimum_size = Vector2(300, 0)
+offset_left = 238.0
+offset_top = 12.0
+offset_right = 538.0
+offset_bottom = 74.0
+theme_override_constants/separation = -3
+
+[node name="mutahead" type="HBoxContainer" parent="." unique_id=1671470904]
+layout_mode = 2
+
+[node name="mutatitle" type="Label" parent="mutahead" unique_id=510561269]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.53379, 0.81, 0.056699995, 1)
+theme_override_colors/font_shadow_color = Color(0.56712496, 0.65, 0.09749998, 0.61960787)
+theme_override_constants/shadow_offset_x = -1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("1_ftm2w")
+theme_override_font_sizes/font_size = 19
+text = "Amorphous:"
+
+[node name="mutacost" type="Label" parent="mutahead" unique_id=1704790243]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0.43159992, 0.83, 0.08300002, 0.63529414)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("2_kj0gl")
+theme_override_font_sizes/font_size = 18
+text = "EP cost"
+horizontal_alignment = 2
+
+[node name="mutavalue" type="Label" parent="mutahead" unique_id=184256838]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(0.50957507, 0.85, 0.09350002, 1)
+theme_override_fonts/font = SubResource("FontVariation_aliel")
+theme_override_font_sizes/font_size = 18
+text = "5"
+horizontal_alignment = 2
+
+[node name="mutadesc" type="HBoxContainer" parent="." unique_id=1470746805]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="spacer" type="TextureRect" parent="mutadesc" unique_id=1480704925]
+custom_minimum_size = Vector2(4, 0)
+layout_mode = 2
+
+[node name="mutatext" type="RichTextLabel" parent="mutadesc" unique_id=1952020985]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("4_r6wln")
+theme_override_font_sizes/normal_font_size = 12
+text = "Them sleazy oozeballs be movin slippery, cuh. They gon slime yo ass."
+fit_content = true
+scroll_active = false

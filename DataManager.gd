@@ -1,5 +1,24 @@
 extends Node
 
+# ===== DATA PATHS: the only place to edit when you move files =====
+const RACE_DIR := "res://GameData/RaceResources/"
+const RULES_DIR := "res://GameData/Rules/"
+
+const RACES_TABLE := RACE_DIR + "racestxt.txt"
+const ASSETS_JSON := RACE_DIR + "assets.json"
+const HANDICAPS_JSON := RACE_DIR + "handicaps.json"
+const ZOOMORPHIC_JSON := RACE_DIR + "zoomorphic.json"
+const MUTATIONS_JSON := RACE_DIR + "mutations.json"
+const TATTOOS_JSON := RACE_DIR + "tattoos.json"
+const JINN_PLANES_JSON := RACE_DIR + "jinn_planes.json"
+const DESCRIPTIONS_DIR := RACE_DIR + "txts/"
+const PORTRAITS_DIR := RACE_DIR + "imgs/"
+
+const SKILLS_TABLE := RULES_DIR + "skills.txt"
+const STATS_TABLE := RULES_DIR + "stats.txt"
+const TALENTS_JSON := RULES_DIR + "talents.json"
+const TALENT_HANDICAPS_JSON := RULES_DIR + "talent_handicaps.json"
+
 # Memory databases
 var races: Dictionary = {}
 var assets: Dictionary = {}
@@ -7,10 +26,35 @@ var handicaps: Dictionary = {}
 var skills: Dictionary = {}
 
 func _ready() -> void:
-	load_json_database("res://GameData/RaceResources/assets.json", assets)
-	load_json_database("res://GameData/RaceResources/handicaps.json", handicaps)
-	load_race_txt("res://GameData/RaceResources/racestxt.txt")
-	load_skills_txt("res://GameData/RaceResources/skills.txt")
+	load_json_database(ASSETS_JSON, assets)
+	load_json_database(HANDICAPS_JSON, handicaps)
+	load_race_txt(RACES_TABLE)
+	load_skills_txt(SKILLS_TABLE)
+
+
+# ===== HELPERS: other scripts ask DataManager instead of reopening files =====
+func get_plural(race_id: String) -> String:
+	var plural = races.get(race_id, {}).get("plural", null)
+	if plural == null or str(plural).is_empty():
+		return race_id.capitalize()
+	return str(plural)
+
+
+func get_subraces(race_id: String) -> Array[String]:
+	var result: Array[String] = []
+	var raw = races.get(race_id, {}).get("subraces", null)
+	if raw == null:
+		return result
+	for sub in str(raw).replace('"', '').split(",", false):
+		var clean := sub.strip_edges()
+		if not clean.is_empty():
+			result.append(clean)
+	return result
+
+
+func get_description_path(race_id: String) -> String:
+	return DESCRIPTIONS_DIR + race_id + ".txt"
+
 
 # 1. Standard JSON file loader
 func load_json_database(file_path: String, target_dict: Dictionary) -> void:
