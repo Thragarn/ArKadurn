@@ -58,6 +58,12 @@
 [ext_resource type="Texture2D" uid="uid://bn4ronleq8y55" path="res://Assets/race menu images/MUTATIONMENU.png" id="55_aliel"]
 [ext_resource type="Texture2D" uid="uid://gs81qs0d05fg" path="res://Assets/race menu images/l4.png" id="55_dvhh7"]
 [ext_resource type="FontFile" uid="uid://fei1e18isf22" path="res://Fonts/Milkyway DEMO.ttf" id="58_1ynod"]
+[ext_resource type="Script" uid="uid://cdifqal8wjfk0" path="res://mutation_list.gd" id="59_1lwph"]
+[ext_resource type="FontFile" uid="uid://bbc68vgwst4i0" path="res://Fonts/Molen Friend Demo.otf" id="60_mhwa6"]
+[ext_resource type="FontFile" uid="uid://dexgw8n6r6n01" path="res://Fonts/source-sans-pro.bold.ttf" id="61_ke6r7"]
+[ext_resource type="Texture2D" uid="uid://bdm6b7g1afjs5" path="res://Assets/race menu images/l2.png" id="62_5tkua"]
+[ext_resource type="Texture2D" uid="uid://brp8yandkcvde" path="res://Assets/race menu images/good7ayawen.png" id="63_5ckeg"]
+[ext_resource type="Texture2D" uid="uid://dp46co55x0t75" path="res://Assets/race menu images/bad7ayawen.png" id="64_im6js"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k3xle"]
 texture = ExtResource("1_b8ifu")
@@ -149,6 +155,16 @@ bg_color = Color(0.42304435, 0.3965867, 0.034280743, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r2wew"]
 bg_color = Color(0.017020663, 0.017020686, 0.017020678, 0.41400003)
+
+[sub_resource type="FontVariation" id="FontVariation_vulod"]
+base_font = ExtResource("7_f5sdv")
+spacing_top = -5
+spacing_bottom = -5
+
+[sub_resource type="FontVariation" id="FontVariation_skvex"]
+base_font = ExtResource("7_f5sdv")
+spacing_top = -4
+spacing_bottom = -2
 
 [node name="Control" type="Control" unique_id=1210271518 node_paths=PackedStringArray("mutations_tab", "tattoos_tab", "traits_tab")]
 layout_mode = 3
@@ -470,7 +486,7 @@ theme_override_colors/font_selected_color = Color(0.96474224, 0.96474224, 0.9647
 theme_override_fonts/font = ExtResource("18_tldqt")
 theme_override_font_sizes/font_size = 22
 theme_override_styles/panel = SubResource("StyleBoxFlat_r2wew")
-current_tab = 3
+current_tab = 4
 metadata/_edit_lock_ = true
 
 [node name="Stats & Skills" type="TabBar" parent="TabContainer" unique_id=1048845481]
@@ -1045,37 +1061,33 @@ theme_override_fonts/font = ExtResource("33_jfiu4")
 theme_override_font_sizes/font_size = 19
 text = "No significant handicaps..."
 
-[node name="Tattoos" type="TabBar" parent="TabContainer" unique_id=194028408]
+[node name="Mutations" type="TabBar" parent="TabContainer" unique_id=1777685204]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="Mutations" type="TabBar" parent="TabContainer" unique_id=1777685204]
-layout_mode = 2
-metadata/_tab_index = 3
-
 [node name="Header" type="Label" parent="TabContainer/Mutations" unique_id=519534111]
 layout_mode = 0
-offset_left = 25.0
+offset_left = 32.505005
 offset_top = 17.0
-offset_right = 143.0
+offset_right = 150.505
 offset_bottom = 45.0
-theme_override_colors/font_color = Color(0.47533333, 0.92, 0, 1)
-theme_override_colors/font_shadow_color = Color(0, 0.69, 0.12650004, 1)
+theme_override_colors/font_color = Color(0.66091835, 0.97623974, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.19319998, 0.69, 0.28428, 1)
 theme_override_constants/shadow_offset_x = 2
 theme_override_fonts/font = ExtResource("58_1ynod")
 theme_override_font_sizes/font_size = 28
 text = "Mutations"
 
 [node name="L4" type="Sprite2D" parent="TabContainer/Mutations" unique_id=1762844999]
-modulate = Color(0.67554665, 0.77, 0.061599985, 1)
-position = Vector2(83, 51)
-scale = Vector2(0.067, 0.072)
+modulate = Color(1.540184e-06, 0.8542461, 0.37268123, 1)
+position = Vector2(90.505005, 51)
+scale = Vector2(0.07, 0.075)
 texture = ExtResource("55_dvhh7")
 
 [node name="Mutationmenu" type="Sprite2D" parent="TabContainer/Mutations" unique_id=292577695]
-modulate = Color(0.81, 0.718335, 0.024299977, 1)
-position = Vector2(171, 129.99976)
+modulate = Color(0.50013894, 0.8173924, 3.85046e-07, 1)
+position = Vector2(186, 129.99976)
 rotation = 1.5707964
 scale = Vector2(0.12, 0.09)
 texture = ExtResource("55_aliel")
@@ -1089,15 +1101,146 @@ offset_bottom = -143.0
 
 [node name="MutationScroll" type="ScrollContainer" parent="TabContainer/Mutations" unique_id=1708544625]
 layout_mode = 0
-offset_left = 192.0
-offset_top = 12.0
-offset_right = 552.0
-offset_bottom = 242.0
+offset_left = 200.0
+offset_top = 15.0
+offset_right = 560.0
+offset_bottom = 245.0
 
 [node name="MutationList" type="VBoxContainer" parent="TabContainer/Mutations/MutationScroll" unique_id=1190475312]
+unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("59_1lwph")
+mutation_template = ExtResource("55_6d3uh")
+bold_font = ExtResource("60_mhwa6")
+bold_font_size = 12
+bold_color = Color(0, 0.91, 0.6218334, 1)
 
-[node name="Zoomorphic Traits" type="TabBar" parent="TabContainer" unique_id=1174758941]
+[node name="Desc" type="RichTextLabel" parent="TabContainer/Mutations" unique_id=1096194126]
+custom_minimum_size = Vector2(170, 180)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 64.0
+offset_right = 175.0
+offset_bottom = 244.0
+theme_override_fonts/normal_font = ExtResource("61_ke6r7")
+theme_override_font_sizes/normal_font_size = 15
+text = "Mutations are what makes the difference between the strongest and the lowliest Geleton. These mutations can be exchanged during a mating act, which makes Geleton prosititution networks even weirder than they already are. So yes, you could purchase mutations instead of evolving them."
+horizontal_alignment = 1
+
+[node name="Tattoos" type="TabBar" parent="TabContainer" unique_id=194028408]
 visible = false
 layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="Zoomorphic Traits" type="TabBar" parent="TabContainer" unique_id=1174758941]
+layout_mode = 2
 metadata/_tab_index = 4
+
+[node name="Header" type="CanvasGroup" parent="TabContainer/Zoomorphic Traits" unique_id=127416959]
+position = Vector2(0, 1)
+
+[node name="C101" type="Sprite2D" parent="TabContainer/Zoomorphic Traits/Header" unique_id=1158750772]
+position = Vector2(97, 35)
+scale = Vector2(0.06, 0.07)
+texture = ExtResource("30_jfiu4")
+
+[node name="L2" type="Sprite2D" parent="TabContainer/Zoomorphic Traits/Header" unique_id=898229238]
+modulate = Color(0.81, 0.617625, 0.2025, 1)
+position = Vector2(197, 131)
+rotation = 1.5707964
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("62_5tkua")
+
+[node name="Hboxtrait" type="HBoxContainer" parent="TabContainer/Zoomorphic Traits/Header" unique_id=1361173193]
+offset_left = 30.0
+offset_top = 22.0
+offset_right = 167.0
+offset_bottom = 52.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+alignment = 1
+
+[node name="Type" type="Label" parent="TabContainer/Zoomorphic Traits/Header/Hboxtrait" unique_id=1782254717]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("18_tldqt")
+theme_override_font_sizes/font_size = 18
+text = "Ungulate"
+
+[node name="Traits" type="Label" parent="TabContainer/Zoomorphic Traits/Header/Hboxtrait" unique_id=1595435756]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("18_tldqt")
+theme_override_font_sizes/font_size = 18
+text = "Traits"
+
+[node name="Desc" type="RichTextLabel" parent="TabContainer/Zoomorphic Traits" unique_id=1543668710]
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 0
+offset_left = 10.0
+offset_top = 65.0
+offset_right = 190.0
+offset_bottom = 245.0
+theme_override_fonts/normal_font = ExtResource("61_ke6r7")
+theme_override_font_sizes/normal_font_size = 15
+text = "Zoomorphs are the legacy of Uram, engineered from beasts into peoples meant to serve as spies, guards, scholars and weapons. Each zoomorph is born with a set of traits drawn from the animals their lineage was modeled after, passed down through generations. Taking handicaps from the zoomorph or talents list allows for extra zoomorphic traits, except for when these handicaps upgrade traits, like Hollow Bones with wings."
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="TabContainer/Zoomorphic Traits" unique_id=948298541]
+custom_minimum_size = Vector2(350, 230)
+layout_mode = 0
+offset_left = 209.0
+offset_top = 14.0
+offset_right = 559.0
+offset_bottom = 54.0
+
+[node name="TraitsList" type="VBoxContainer" parent="TabContainer/Zoomorphic Traits/ScrollContainer" unique_id=1979275039]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="GoodHeader" type="HBoxContainer" parent="TabContainer/Zoomorphic Traits/ScrollContainer/TraitsList" unique_id=69058606]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="iconasset" type="TextureRect" parent="TabContainer/Zoomorphic Traits/ScrollContainer/TraitsList/GoodHeader" unique_id=1037206821]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+texture = ExtResource("63_5ckeg")
+expand_mode = 1
+
+[node name="trlab" type="Label" parent="TabContainer/Zoomorphic Traits/ScrollContainer/TraitsList/GoodHeader" unique_id=82893360]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0.4182, 0.82, 0.4182, 0.8627451)
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = SubResource("FontVariation_vulod")
+theme_override_font_sizes/font_size = 34
+text = "Traits"
+
+[node name="TraitList1" type="VBoxContainer" parent="TabContainer/Zoomorphic Traits/ScrollContainer/TraitsList" unique_id=2098149960]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BadHeader2" type="HBoxContainer" parent="TabContainer/Zoomorphic Traits/ScrollContainer/TraitsList" unique_id=666830687]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="iconasset" type="TextureRect" parent="TabContainer/Zoomorphic Traits/ScrollContainer/TraitsList/BadHeader2" unique_id=407246765]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+texture = ExtResource("64_im6js")
+expand_mode = 1
+
+[node name="handlab" type="Label" parent="TabContainer/Zoomorphic Traits/ScrollContainer/TraitsList/BadHeader2" unique_id=1545530384]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0.82, 0.32799998, 0.32799998, 0.8)
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = SubResource("FontVariation_skvex")
+theme_override_font_sizes/font_size = 32
+text = "Handicaps"
+
+[node name="TraitList2" type="VBoxContainer" parent="TabContainer/Zoomorphic Traits/ScrollContainer/TraitsList" unique_id=1270071701]
+unique_name_in_owner = true
+layout_mode = 2

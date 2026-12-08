@@ -561,7 +561,7 @@
     "access": ["kaphrax", "thassalian", "ganwatl_azatotl", "ganwatl_naga"],
     "lycan_access": [],
     "max_stacks": 1,
-    "description": "Be it by sting or bite, this race can, twice per long rest, inject an opponent with their venom. Each long rest, they may choose the effect of the synthesised poison: [b]Damage[/b] (Level 1): deal [b](1+1 per 2 levels)dX[/b] poison damage. [b]Paralysis[/b] (Level 3): [b]-1 stamina[/b], -2 starting at level 6, -3 starting at level 9. Lasts until the next short rest. [b]Hallucination[/b] (Level 5): induces Rage, Fear, Bliss or Depression. Starting at level 8, RRs have disadvantage. A physical RR is allowed with [b](20+Level*5)%[/b] as a difficulty, halving the poison damage upon success and cancelling the other two effects. Ganwatl: Az'atotl and Nagas only.",
+    "description": "Be it by sting or bite, this race can, twice per long rest, inject an opponent with their venom. Each long rest, they may choose the effect of the synthesised poison:\n-[b]Damage[/b] (level 1): deal (1+1 per 2 levels)dX poison damage.\n-[b]Paralysis[/b] (level 3): -1 stamina, -2 starting at level 6, -3 starting at level 9. Lasts until the next short rest.\n-[b]Hallucination[/b] (level 5): induces Rage, Fear, Bliss or Depression. Starting at level 8, RRs have disadvantage.\nA physical RR is allowed with [b](20+Level*5)%[/b] as a difficulty, halving upon success the poison damage and cancelling the other two effects.Ganwatl: Az'atotl and Nagas only.",
     "effects": [
       {"grants_abilities": ["venom_strike"]}
     ]
@@ -572,7 +572,7 @@
     "access": ["illithid", "thassalian", "ganwatl_kekoatla"],
     "lycan_access": [],
     "max_stacks": 1,
-    "description": "When melee attacked, this race can react by poisoning their foe. Each long rest, they may choose the effect of the synthesised poison: [b]Damage[/b] (Level 1): deal [b](1+1 per 2 levels)dX[/b] poison damage. [b]Paralysis[/b] (Level 3): [b]-1 stamina[/b], -2 starting at level 6, -3 starting at level 9. Lasts until the next short rest. [b]Hallucination[/b] (Level 5): induces Rage, Fear, Bliss or Depression. Starting at level 8, RRs have disadvantage. A physical RR is allowed with [b](20+Level*5)%[/b] as a difficulty, halving the poison damage upon success and cancelling the other two effects. Ganwatl: Kekoatlas only.",
+    "description": "When melee attacked, this race can react by poisoning their foe. Each long rest, they may choose the effect of the synthesised poison: [b]Damage[/b] (Level 1): \n-[b]Damage[/b] (level 1): deal (1+1 per 2 levels)dX poison damage.\n-[b]Paralysis[/b] (level 3): -1 stamina, -2 starting at level 6, -3 starting at level 9. Lasts until the next short rest.\n-[b]Hallucination[/b] (level 5): induces Rage, Fear, Bliss or Depression. Starting at level 8, RRs have disadvantage.\nA physical RR is allowed with [b](20+Level*5)%[/b] as a difficulty, halving upon success the poison damage and cancelling the other two effects. Ganwatl: Kekoatlas only.",
     "effects": [
       {"grants_abilities": ["venomous"]}
     ]
