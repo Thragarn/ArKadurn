@@ -63,6 +63,7 @@
 [ext_resource type="FontFile" uid="uid://dexgw8n6r6n01" path="res://Fonts/source-sans-pro.bold.ttf" id="61_ke6r7"]
 [ext_resource type="Texture2D" uid="uid://bdm6b7g1afjs5" path="res://Assets/race menu images/l2.png" id="62_5tkua"]
 [ext_resource type="Texture2D" uid="uid://brp8yandkcvde" path="res://Assets/race menu images/good7ayawen.png" id="63_5ckeg"]
+[ext_resource type="Script" uid="uid://11ayhuauivtc" path="res://traits_list.gd" id="63_vulod"]
 [ext_resource type="Texture2D" uid="uid://dp46co55x0t75" path="res://Assets/race menu images/bad7ayawen.png" id="64_im6js"]
 [ext_resource type="PackedScene" uid="uid://biibkxfyjdp1d" path="res://zoo_display.tscn" id="65_vulod"]
 
@@ -167,7 +168,7 @@ base_font = ExtResource("7_f5sdv")
 spacing_top = -4
 spacing_bottom = -2
 
-[node name="Control" type="Control" unique_id=1210271518 node_paths=PackedStringArray("mutations_tab", "tattoos_tab", "traits_tab")]
+[node name="Control" type="Control" unique_id=1210271518 node_paths=PackedStringArray("mutations_tab", "tattoos_tab", "traits_tab", "zoo_traits_list")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -178,6 +179,7 @@ script = ExtResource("1_f5sdv")
 mutations_tab = NodePath("TabContainer/Mutations")
 tattoos_tab = NodePath("TabContainer/Tattoos")
 traits_tab = NodePath("TabContainer/Zoomorphic Traits")
+zoo_traits_list = NodePath("TabContainer/Zoomorphic Traits/ScrollContainer/TraitsList")
 metadata/_edit_lock_ = true
 metadata/_edit_horizontal_guides_ = [408.0, 445.0, 699.0]
 metadata/_edit_vertical_guides_ = [310.0, 877.0]
@@ -974,13 +976,6 @@ theme_override_fonts/font = ExtResource("7_f5sdv")
 theme_override_font_sizes/font_size = 30
 text = "Handicaps"
 
-[node name="AbilityDisplay" parent="TabContainer/Assets & Handicaps" unique_id=49801848 instance=ExtResource("51_8wgmm")]
-layout_mode = 0
-offset_left = -568.0
-offset_top = 52.0
-offset_right = -318.0
-offset_bottom = 114.0
-
 [node name="assetbox" type="CanvasGroup" parent="TabContainer/Assets & Handicaps" unique_id=488655080]
 
 [node name="separator" type="TextureRect" parent="TabContainer/Assets & Handicaps/assetbox" unique_id=1507356467]
@@ -1093,13 +1088,6 @@ rotation = 1.5707964
 scale = Vector2(0.12, 0.09)
 texture = ExtResource("55_aliel")
 
-[node name="MutationDisplay" parent="TabContainer/Mutations" unique_id=1046142555 instance=ExtResource("55_6d3uh")]
-layout_mode = 0
-offset_left = -623.0
-offset_top = -205.0
-offset_right = -323.0
-offset_bottom = -143.0
-
 [node name="MutationScroll" type="ScrollContainer" parent="TabContainer/Mutations" unique_id=1708544625]
 layout_mode = 0
 offset_left = 200.0
@@ -1162,6 +1150,7 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 alignment = 1
 
 [node name="Type" type="Label" parent="TabContainer/Zoomorphic Traits/Header/Hboxtrait" unique_id=1782254717]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("18_tldqt")
 theme_override_font_sizes/font_size = 18
@@ -1193,10 +1182,15 @@ offset_top = 14.0
 offset_right = 559.0
 offset_bottom = 54.0
 
-[node name="TraitsList" type="VBoxContainer" parent="TabContainer/Zoomorphic Traits/ScrollContainer" unique_id=1979275039]
+[node name="TraitsList" type="VBoxContainer" parent="TabContainer/Zoomorphic Traits/ScrollContainer" unique_id=1979275039 node_paths=PackedStringArray("assets_list", "handicaps_list", "type_label")]
 custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
 alignment = 1
+script = ExtResource("63_vulod")
+trait_template = ExtResource("65_vulod")
+assets_list = NodePath("TraitList1")
+handicaps_list = NodePath("TraitList2")
+type_label = NodePath("../../Header/Hboxtrait/Type")
 
 [node name="GoodHeader" type="HBoxContainer" parent="TabContainer/Zoomorphic Traits/ScrollContainer/TraitsList" unique_id=69058606]
 layout_mode = 2
@@ -1245,10 +1239,3 @@ text = "Handicaps"
 [node name="TraitList2" type="VBoxContainer" parent="TabContainer/Zoomorphic Traits/ScrollContainer/TraitsList" unique_id=1270071701]
 unique_name_in_owner = true
 layout_mode = 2
-
-[node name="ZooDisplay" parent="TabContainer/Zoomorphic Traits" unique_id=395315150 instance=ExtResource("65_vulod")]
-layout_mode = 0
-offset_left = -670.0
-offset_top = -81.0
-offset_right = -611.0
-offset_bottom = -27.0

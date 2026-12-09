@@ -27,6 +27,7 @@ extends Control
 @export var mutations_tab: Control   ## Shown only for Geletons
 @export var tattoos_tab: Control     ## Shown only for Jinns
 @export var traits_tab: Control      ## Shown only for zoomorphs
+@export var zoo_traits_list: Control   ## TraitsList
 
 @onready var tab_container: TabContainer = $TabContainer
 
@@ -129,6 +130,8 @@ func display_race_details(race_id: String) -> void:
 	skills_grid.display_race_skills(race_id)
 	# 2.5. Assets & Handicaps  # NEW
 	asset_list.display_race_abilities(race_id, plural_title)
+	if _is_zoomorph(race_id) and zoo_traits_list:
+		zoo_traits_list.display_race_traits(race_id, plural_title)
 	handicap_list.display_race_abilities(race_id, plural_title)
 	
 	# 3. Safety Check: If the file exists, read it.

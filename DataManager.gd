@@ -25,6 +25,7 @@ var assets: Dictionary = {}
 var handicaps: Dictionary = {}
 var skills: Dictionary = {}
 var mutations: Dictionary = {}
+var zoomorphic: Dictionary = {}
 
 func _ready() -> void:
 	load_json_database(ASSETS_JSON, assets)
@@ -32,6 +33,7 @@ func _ready() -> void:
 	load_race_txt(RACES_TABLE)
 	load_skills_txt(SKILLS_TABLE)
 	load_json_database(MUTATIONS_JSON, mutations)
+	load_json_database(ZOOMORPHIC_JSON, zoomorphic)
 
 # ===== HELPERS: other scripts ask DataManager instead of reopening files =====
 func get_plural(race_id: String) -> String:

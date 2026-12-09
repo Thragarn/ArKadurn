@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://biibkxfyjdp1d"]
 
+[ext_resource type="Script" uid="uid://dyjwarpkphtgg" path="res://zoo_display.gd" id="1_r5y7n"]
 [ext_resource type="FontFile" uid="uid://ctqrhqm177b72" path="res://Fonts/BerkshireSwash-Regular.ttf" id="1_xunvv"]
 [ext_resource type="FontFile" uid="uid://cdcur7rg5m1pf" path="res://Fonts/PowerofDragon-Regular.ttf" id="2_r5y7n"]
 [ext_resource type="FontFile" uid="uid://bkwy5uwtb5vwv" path="res://Fonts/BLKCHCRY.TTF" id="3_y8uig"]
@@ -29,6 +30,7 @@ offset_top = 25.0
 offset_right = 334.0
 offset_bottom = 134.0
 theme_override_constants/separation = 3
+script = ExtResource("1_r5y7n")
 
 [node name="zoohead" type="HBoxContainer" parent="." unique_id=1435912229]
 layout_mode = 2
@@ -57,15 +59,31 @@ theme_override_fonts/font = SubResource("FontVariation_y8uig")
 theme_override_font_sizes/font_size = 28
 text = "2"
 
-[node name="zoobody" type="RichTextLabel" parent="." unique_id=211771377]
+[node name="separator" type="TextureRect" parent="zoohead" unique_id=412295371]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=66414676]
+layout_mode = 2
+
+[node name="separator0" type="TextureRect" parent="HBoxContainer" unique_id=1559905622]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+
+[node name="zoobody" type="RichTextLabel" parent="HBoxContainer" unique_id=211771377]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_fonts/normal_font = ExtResource("4_xunvv")
 theme_override_font_sizes/normal_font_size = 18
 text = "These furballs be growling animalistic style, cuh. They gon bite yo ass."
 fit_content = true
 
 [node name="zooterms" type="HBoxContainer" parent="." unique_id=462346640]
+layout_mode = 2
+
+[node name="separator1" type="TextureRect" parent="zooterms" unique_id=519575242]
+custom_minimum_size = Vector2(5, 0)
 layout_mode = 2
 
 [node name="requires" type="Label" parent="zooterms" unique_id=2133900105]
@@ -83,7 +101,7 @@ theme_override_fonts/font = ExtResource("1_xunvv")
 theme_override_font_sizes/font_size = 17
 text = "Ommek"
 
-[node name="separator" type="TextureRect" parent="zooterms" unique_id=1184855820]
+[node name="separator2" type="TextureRect" parent="zooterms" unique_id=1184855820]
 custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
 
