@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://biibkxfyjdp1d"]
+
+[ext_resource type="FontFile" uid="uid://ctqrhqm177b72" path="res://Fonts/BerkshireSwash-Regular.ttf" id="1_xunvv"]
+[ext_resource type="FontFile" uid="uid://cdcur7rg5m1pf" path="res://Fonts/PowerofDragon-Regular.ttf" id="2_r5y7n"]
+[ext_resource type="FontFile" uid="uid://bkwy5uwtb5vwv" path="res://Fonts/BLKCHCRY.TTF" id="3_y8uig"]
+[ext_resource type="FontFile" uid="uid://3gff8tqg22fx" path="res://Fonts/lovtony.sans.ttf" id="4_xunvv"]
+
+[sub_resource type="FontVariation" id="FontVariation_w5mft"]
+base_font = ExtResource("1_xunvv")
+spacing_top = -1
+spacing_bottom = 2
+
+[sub_resource type="FontVariation" id="FontVariation_xunvv"]
+base_font = ExtResource("2_r5y7n")
+spacing_top = -3
+
+[sub_resource type="FontVariation" id="FontVariation_y8uig"]
+base_font = ExtResource("3_y8uig")
+spacing_top = -5
+spacing_bottom = -5
+
+[sub_resource type="FontVariation" id="FontVariation_r5y7n"]
+base_font = ExtResource("2_r5y7n")
+spacing_top = -4
+
+[node name="ZooDisplay" type="VBoxContainer" unique_id=395315150]
+offset_left = 30.0
+offset_top = 25.0
+offset_right = 334.0
+offset_bottom = 134.0
+theme_override_constants/separation = 3
+
+[node name="zoohead" type="HBoxContainer" parent="." unique_id=1435912229]
+layout_mode = 2
+
+[node name="zootitle" type="Label" parent="zoohead" unique_id=1905315600]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = SubResource("FontVariation_w5mft")
+theme_override_font_sizes/font_size = 20
+text = "Long Claws:"
+
+[node name="traitcost" type="Label" parent="zoohead" unique_id=1374929894]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0.53999996, 0.81, 0, 0.7137255)
+theme_override_constants/shadow_offset_x = 2
+theme_override_fonts/font = SubResource("FontVariation_xunvv")
+theme_override_font_sizes/font_size = 20
+text = "Trait Cost"
+
+[node name="zoocost" type="Label" parent="zoohead" unique_id=1954528303]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5944023, 0.8891481, 1.540184e-06, 1)
+theme_override_fonts/font = SubResource("FontVariation_y8uig")
+theme_override_font_sizes/font_size = 28
+text = "2"
+
+[node name="zoobody" type="RichTextLabel" parent="." unique_id=211771377]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("4_xunvv")
+theme_override_font_sizes/normal_font_size = 18
+text = "These furballs be growling animalistic style, cuh. They gon bite yo ass."
+fit_content = true
+
+[node name="zooterms" type="HBoxContainer" parent="." unique_id=462346640]
+layout_mode = 2
+
+[node name="requires" type="Label" parent="zooterms" unique_id=2133900105]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0.75089985, 0.261, 0.9, 0.7137255)
+theme_override_constants/shadow_offset_x = 2
+theme_override_fonts/font = SubResource("FontVariation_r5y7n")
+theme_override_font_sizes/font_size = 20
+text = "Requires:"
+
+[node name="what1" type="Label" parent="zooterms" unique_id=330875164]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_xunvv")
+theme_override_font_sizes/font_size = 17
+text = "Ommek"
+
+[node name="separator" type="TextureRect" parent="zooterms" unique_id=1184855820]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="excludes" type="Label" parent="zooterms" unique_id=2043115231]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0.9904242, 0.5116668, 0.17923957, 0.8039216)
+theme_override_constants/shadow_offset_x = 2
+theme_override_fonts/font = SubResource("FontVariation_r5y7n")
+theme_override_font_sizes/font_size = 20
+text = "Excludes:"
+
+[node name="what2" type="Label" parent="zooterms" unique_id=1627848358]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_xunvv")
+theme_override_font_sizes/font_size = 17
+text = "Okhtek"

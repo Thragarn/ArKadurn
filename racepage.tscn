@@ -64,6 +64,7 @@
 [ext_resource type="Texture2D" uid="uid://bdm6b7g1afjs5" path="res://Assets/race menu images/l2.png" id="62_5tkua"]
 [ext_resource type="Texture2D" uid="uid://brp8yandkcvde" path="res://Assets/race menu images/good7ayawen.png" id="63_5ckeg"]
 [ext_resource type="Texture2D" uid="uid://dp46co55x0t75" path="res://Assets/race menu images/bad7ayawen.png" id="64_im6js"]
+[ext_resource type="PackedScene" uid="uid://biibkxfyjdp1d" path="res://zoo_display.tscn" id="65_vulod"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k3xle"]
 texture = ExtResource("1_b8ifu")
@@ -1244,3 +1245,10 @@ text = "Handicaps"
 [node name="TraitList2" type="VBoxContainer" parent="TabContainer/Zoomorphic Traits/ScrollContainer/TraitsList" unique_id=1270071701]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="ZooDisplay" parent="TabContainer/Zoomorphic Traits" unique_id=395315150 instance=ExtResource("65_vulod")]
+layout_mode = 0
+offset_left = -670.0
+offset_top = -81.0
+offset_right = -611.0
+offset_bottom = -27.0
